@@ -1,7 +1,6 @@
 // ---------- Things you may change ----------
 var REPO_URL = "https://github.com/bhavanikrao31/smart-cradle-research";
-var MATLAB_URL = "https://matlab.https://drive.https://drive.mathworks.com/sharing/32f9b33d-6928-4236-a010-22044b13146e.com/sharing/32f9b33d-6928-4236-a010-22044b13146e.com";
-
+var MATLAB_URL = "https://drive.mathworks.com/sharing/32f9b33d-6928-4236-a010-22044b13146e";
 var PAGES = [
   ["index.html", "👶 Parent Hub"],
   ["lab.html", "🧪 Live Lab"],
