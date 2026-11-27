@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cradle Labs - Live Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main id="main">
+
+<section class="hero">
+  <h1>🧪 Live Lab</h1>
+  <p>Move a slider and watch the room and three cradle brains react, instantly</p>
+</section>
+
+<details class="guide" open>
+  <summary>📖 How to read this page</summary>
+  <ul>
+    <li><b>The big idea:</b> to hear quiet cries a cradle must be sensitive, but then it hears its own motor and may never stop. Listen-pause fixes that.</li>
+    <li>The room is built from <b>real recordings</b>: real baby cries (Kaggle) glued together and real everyday noises (ESC-50) on top of a quiet background.</li>
+    <li>Three cradles hear the <b>same room</b>. <b>Today's cradle</b> = your real ESP32 rule (threshold 200). <b>Sensitive plain</b> = the same rule with a lower threshold. <b>Listen-pause</b> = the lower threshold, and it pauses to listen while the motor is still.</li>
+    <li><b>Chart of rows:</b> the red row is when real cries happened. A good cradle lights up with the red and goes dark soon after. A bad one stays on long after the cry (stuck rocking).</li>
+    <li><b>The tiles and tables:</b> lower is better for rocking when calm, missed cries and false starts.</li>
+    <li>The shapes of the sounds are real, but <b>how loud a cry reads on your sensor is an assumption</b>. You choose it with the first slider.</li>
+  </ul>
+</details>
+<div class="try"><b>👉 Try this:</b> drag <b>Cradle's own motor noise</b> from 150 to 0: Sensitive plain stops getting stuck, so the motor was the cause. Then drag <b>Cry loudness</b> down to 150: Today's cradle starts to miss cries.</div>
+
+<h2>The room</h2>
+<div class="controls" id="controls"></div>
+
+<h2>The three cradles</h2>
+<div class="controls" id="controls2"></div>
+
+<h2>Results for this room</h2>
+<div class="tiles" id="cradleTiles"></div>
+<div class="card plain" id="plainWords"></div>
+
+<h2>When each cradle rocked</h2>
+<div class="pair">
+  <div>
+    <div class="chartbox"><canvas id="rock"></canvas></div>
+    <div class="cap-note">Top row (red) = real cries. Below it: Today's cradle (blue), Sensitive plain (orange), Listen-pause (green).</div>
+  </div>
+  <div class="tablebox" style="max-height:330px;overflow-y:auto">
+    <h3>Each stretch of rocking</h3>
+    <table>
+      <thead><tr><th>Cradle</th><th>Starts (s)</th><th>Lasts (s)</th><th>During a real cry?</th></tr></thead>
+      <tbody id="sessions"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Scores</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="score"></canvas></div>
+  <div class="tablebox">
+    <h3>All four scores</h3>
+    <table>
+      <thead><tr><th>Cradle</th><th>False starts per hour</th><th>Missed cries (%)</th><th>Time to start (s)</th><th>Rocking when calm (%)</th></tr></thead>
+      <tbody id="scoreBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>The room over time</h2>
+<div class="tiles" id="tiles"></div>
+<div class="pair">
+  <div class="chartbox"><canvas id="timeline"></canvas></div>
+  <div class="tablebox">
+    <h3>Real cries in this room</h3>
+    <table>
+      <thead><tr><th>Starts at (s)</th><th>Lasts (s)</th></tr></thead>
+      <tbody id="episodes"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>How loud is crying compared with the rest?</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="hist"></canvas></div>
+  <div class="tablebox">
+    <h3>What the sensor reads</h3>
+    <table>
+      <thead><tr><th>Moment</th><th>Reading</th></tr></thead>
+      <tbody id="stats"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card warn"><b>Honest limits:</b> the cries and noises are real recordings, but the volume they read on your sensor is set by a slider, not measured yet. Listen-pause only works if the motor is truly still during its pause: a servo that hums while holding still can fool the sensor. One room can be lucky, so the research averages come from many rooms (see Research Results).</div>
+
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="lib/chart.umd.js"></script>
+<script src="clips.js"></script>
+<script src="app.js"></script>
+<script src="brains.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

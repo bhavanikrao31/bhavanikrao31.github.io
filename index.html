@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cradle Labs - Parent Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main>
+
+<section class="hero">
+  <h1>👶 Parent Hub</h1>
+  <p>What is happening right now, and what you can do about it</p>
+</section>
+
+<details class="guide" open>
+  <summary>📖 How to read this page</summary>
+  <ul>
+    <li><b>The big card</b> shows the baby's state: green = calm, orange = fussing, red = crying.</li>
+    <li><b>The tiles</b> sum up last night: time since the last upset, number of cries, minutes upset, and the average seconds the baby took to calm.</li>
+    <li><b>Quick actions</b> will control the real cradle once it is connected. The update buttons (Fed, Diaper, Asleep, Note) are saved on this device only.</li>
+    <li>The baby's state and last night are <b>demo data</b> for now.</li>
+  </ul>
+</details>
+<div class="try"><b>👉 Try this:</b> in the orange box choose <b>Crying</b>: the card turns red. Then press <b>Fed</b> and watch "Last fed" change to "just now".</div>
+
+<div class="demo-box">
+  <b>Demo controls</b><br>
+  What the cradle reports:
+  <select id="demoState">
+    <option value="calm">Calm</option>
+    <option value="fuss">Fussing</option>
+    <option value="cry">Crying</option>
+  </select>
+  &nbsp; Cradle health:
+  <select id="demoHealth">
+    <option value="ok">All good</option>
+    <option value="wifi">WiFi lost</option>
+    <option value="sensor">Sound sensor problem</option>
+    <option value="motor">Motor problem</option>
+  </select>
+</div>
+
+<div id="statusCard"></div>
+
+<div class="tiles">
+  <div class="tile info"><div class="k">Last upset</div><div class="v" id="tileLast">-</div></div>
+  <div class="tile bad"><div class="k">Cries last night</div><div class="v" id="tileCries">-</div></div>
+  <div class="tile warn"><div class="k">Minutes upset</div><div class="v" id="tileMinutes">-</div></div>
+  <div class="tile good"><div class="k">Average seconds to calm</div><div class="v" id="tileCalm">-</div></div>
+</div>
+
+<h2>Quick actions</h2>
+<button class="btn" onclick="quick('Rocking started')">▶ Start rocking</button>
+<button class="btn" onclick="quick('Rocking stopped')">■ Stop rocking</button>
+<button class="btn" onclick="quick('Lullaby played')">♪ Play lullaby</button>
+<button class="btn light" onclick="snooze()">🔕 Pause alerts 15 min</button>
+<div id="snoozeCard"></div>
+
+<h2>Log an update</h2>
+<input type="text" id="noteBox" placeholder="Quick note (optional)">
+<div>
+  <button class="btn" onclick="addLog('Fed', noteText())">🍼 Fed</button>
+  <button class="btn" onclick="addLog('Diaper', noteText())">🧷 Diaper changed</button>
+  <button class="btn" onclick="addLog('Asleep', noteText())">😴 Fell asleep</button>
+  <button class="btn light" onclick="addLog('Note', noteText())">📝 Save note</button>
+</div>
+
+<div class="tiles">
+  <div class="tile"><div class="k">Last fed</div><div class="v" id="lastFed">-</div></div>
+  <div class="tile"><div class="k">Last diaper change</div><div class="v" id="lastDiaper">-</div></div>
+  <div class="tile"><div class="k">Last fell asleep</div><div class="v" id="lastSleep">-</div></div>
+</div>
+
+<div class="tablebox">
+<table>
+  <thead><tr><th>When</th><th>What</th><th>Note</th></tr></thead>
+  <tbody id="logBody"></tbody>
+</table>
+</div>
+<button class="btn light" onclick="clearLog()">Delete saved updates</button>
+
+<h2>Last night at a glance (demo)</h2>
+<div class="pair">
+  <div>
+    <div id="bars" class="bars"></div>
+    <div class="cap-note">Minutes the baby was upset, for each hour after 10 pm.</div>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Start</th><th>Level</th><th>Minutes</th><th>Calmed after (s)</th><th>Cradle did</th></tr></thead>
+      <tbody id="nightBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Cradle health</h2>
+<div id="healthCard"></div>
+
+<details class="guide">
+  <summary>Why might my baby be crying? (quick checklist)</summary>
+  <ul>
+    <li><b>Hungry:</b> check the time of the last feed above.</li>
+    <li><b>Diaper:</b> wet or dirty?</li>
+    <li><b>Tired or overstimulated:</b> dim the lights, keep it quiet.</li>
+    <li><b>Too hot or too cold:</b> check the room and clothing.</li>
+    <li><b>Gas or discomfort:</b> try burping.</li>
+    <li><b>Wants closeness:</b> a cuddle often helps.</li>
+  </ul>
+</details>
+<details class="guide">
+  <summary>When to get medical help</summary>
+  <p>Call your doctor or local emergency number if the baby has trouble
+  breathing, a fever, is hard to wake, refuses feeds, or cries in a way that
+  seems different or painful. This page is not medical advice.</p>
+</details>
+
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="app.js"></script>
+<script src="parent.js"></script>
+</body>
+</html>

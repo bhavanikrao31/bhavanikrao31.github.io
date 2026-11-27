@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cradle Labs - Smart Response</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main id="main">
+
+<section class="hero">
+  <h1>🔔 Smart Response</h1>
+  <p>Music for fussing, rocking and an alert for crying, urgent repeats for long crying</p>
+</section>
+
+<details class="guide" open>
+  <summary>📖 How to read this page</summary>
+  <ul>
+    <li>A pretend baby goes <b>calm, fussing, calm, crying, calm, long crying, calm</b> (about 11 minutes). Fussing and crying are made from <b>real recorded cries</b> (fussing is the same cries, quieter).</li>
+    <li>The cradle chooses a level: <b>calm</b> = everything off, <b>fussing</b> = lullaby only, <b>crying</b> = gentle rocking and one alert, <b>long crying</b> = urgent alerts that repeat.</li>
+    <li><b>First chart:</b> what the cradle hears, with the two dashed thresholds. <b>Second chart:</b> red = what the baby really did, green = what the cradle decided, triangles = alerts sent. Green should follow red a few seconds later.</li>
+    <li><b>Last chart and grid:</b> seconds in each decision. The bold numbers on the diagonal are correct decisions.</li>
+    <li>A higher level needs a few seconds of proof, and stepping down waits longer. This stops flicker and alert spam.</li>
+  </ul>
+</details>
+<div class="try"><b>👉 Try this:</b> drag <b>Fussing loudness</b> down to 0.15: fussing starts to look like calm and "Fussing recognised" falls. Then drag <b>A lower level must last</b> down to 3: the cradle sends more alerts, because it switches off and on again inside a cry.</div>
+
+<h2>The pretend baby</h2>
+<div class="controls" id="controls"></div>
+
+<h2>The cradle's decisions</h2>
+<div class="controls" id="controls2"></div>
+
+<h2>Results</h2>
+<div class="tiles" id="respTiles"></div>
+<div class="card plain" id="plainWords"></div>
+
+<h2>What the cradle hears</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="hear"></canvas></div>
+  <div class="tablebox">
+    <h3>Average level in each state</h3>
+    <table>
+      <thead><tr><th>State</th><th>Average level</th><th>Threshold sits</th></tr></thead>
+      <tbody id="avgBody"></tbody>
+    </table>
+    <div class="cap-note">The thresholds should sit between these averages.</div>
+  </div>
+</div>
+
+<h2>What the cradle decided</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="decide"></canvas></div>
+  <div class="tablebox" style="max-height:330px;overflow-y:auto">
+    <h3>What the cradle did, and when</h3>
+    <table>
+      <thead><tr><th>Time (s)</th><th>What the cradle did</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Seconds in each decision</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="grid"></canvas></div>
+  <div class="tablebox">
+    <h3>Really did (rows) against decided (columns), in seconds</h3>
+    <table>
+      <thead><tr><th></th><th>Decided calm</th><th>Decided fussing</th><th>Decided crying</th></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Research figure made in MATLAB</h2>
+<div class="fig" data-src="figures/response.png" data-caption="The same test made by the MATLAB script fig_response.m (click to enlarge)."></div>
+
+<div class="card warn"><b>Honest limits:</b> the pretend fussing is real cry clips played at a lower loudness, which is an assumption. Loud fussing and soft crying look alike to a sensor that only measures loudness, so fussing is recognised least reliably. How loud a cry reads on your sensor is set by a slider, not measured yet.</div>
+
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="lib/chart.umd.js"></script>
+<script src="clips.js"></script>
+<script src="app.js"></script>
+<script src="brains.js"></script>
+<script src="kit.js"></script>
+<script src="response.js"></script>
+</body>
+</html>

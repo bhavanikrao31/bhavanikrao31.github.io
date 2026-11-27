@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cradle Labs - Smart Soothing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main id="main">
+
+<section class="hero">
+  <h1>🌙 Smart Soothing</h1>
+  <p>The cradle tries different swing speeds and learns which one calms the baby fastest</p>
+</section>
+
+<details class="guide" open>
+  <summary>📖 How to read this page</summary>
+  <ul>
+    <li>The pretend baby has a <b>hidden favourite swing speed</b>. The closer the cradle's speed is to it, the faster the baby calms.</li>
+    <li><b>Fixed rocking</b> always uses 6 seconds per swing. <b>Random speed</b> picks any speed. <b>Self-learning</b> tries the speeds, remembers which calmed the baby fastest, and uses that more.</li>
+    <li><b>Line chart:</b> seconds the baby took to calm in each crying episode (a running average). Lower is better. Self-learning should start high and then fall.</li>
+    <li><b>Bar chart of speeds:</b> how often the learner tried each speed. The tallest bar should be the baby's favourite.</li>
+    <li><b>Last chart:</b> the average of many random babies for four different favourites. Where the favourite is far from 6 s, learning wins.</li>
+    <li>This is a <b>toy baby model</b>: it shows the learning method works, not what real babies do.</li>
+  </ul>
+</details>
+<div class="try"><b>👉 Try this:</b> set <b>Baby's favourite swing period</b> to 3: the learner wins clearly. Then set it to 6: fixed rocking is already perfect, so the learner ties or loses a little. That is the honest cost of learning.</div>
+
+<h2>The pretend baby and the learner</h2>
+<div class="controls" id="controls"></div>
+
+<h2>Results</h2>
+<div class="tiles" id="soothTiles"></div>
+<div class="card plain" id="plainWords"></div>
+
+<h2>Seconds to calm</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="curve"></canvas></div>
+  <div class="tablebox">
+    <h3>Average seconds to calm (lower is better)</h3>
+    <table>
+      <thead><tr><th>Cradle</th><th>First 20</th><th>Last 20</th><th>All episodes</th></tr></thead>
+      <tbody id="curveBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Which swing speeds the learner tried</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="speeds"></canvas></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Swing period</th><th>Times tried</th></tr></thead>
+      <tbody id="speedBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>The average of many random babies</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="avg"></canvas></div>
+  <div class="tablebox" style="max-height:340px;overflow-y:auto">
+    <h3>Seconds to calm in the last 20 episodes</h3>
+    <table>
+      <thead><tr><th>Favourite</th><th>Cradle</th><th>Average +/- margin</th><th>Found best speed</th></tr></thead>
+      <tbody id="avgBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Research figure made in MATLAB</h2>
+<div class="fig" data-src="figures/soothing.png" data-caption="The same test made by the MATLAB script fig_soothing.m (click to enlarge)."></div>
+
+<div class="card warn"><b>Toy baby model:</b> this is an assumption used for testing. It shows that the learning method works under that assumption. It does not show what real babies do, which would need a study with ethics approval.</div>
+
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="lib/chart.umd.js"></script>
+<script src="app.js"></script>
+<script src="brains.js"></script>
+<script src="kit.js"></script>
+<script src="soothing.js"></script>
+</body>
+</html>

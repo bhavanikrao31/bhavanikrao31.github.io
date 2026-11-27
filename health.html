@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cradle Labs - Cradle Health</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main id="main">
+
+<section class="hero">
+  <h1>🩺 Cradle Health</h1>
+  <p>The cradle checks itself and tells you when something is wrong</p>
+</section>
+
+<details class="guide" open>
+  <summary>📖 How to read this page</summary>
+  <ul>
+    <li>The cradle sends a <b>heartbeat</b> every 5 seconds and watches its own sensors. Pick a fault below and the example chart shows when the cradle noticed it.</li>
+    <li><b>Example chart:</b> the pink band is when the fault was active. The purple line is sound, the green line is motion, orange dots are heartbeats, and a black triangle is an alert the cradle raised.</li>
+    <li><b>Table beside it:</b> every alert the cradle raised, with the second it was raised.</li>
+    <li><b>Many-trials chart:</b> the average seconds to notice each fault in many random trials. The tiles say how many faults were noticed and how often a false alert came up when nothing was broken.</li>
+    <li>Faults are <b>injected into simulated signals</b>. The servo check needs a motion sensor such as the MPU6050.</li>
+  </ul>
+</details>
+<div class="try"><b>👉 Try this:</b> choose <b>Sound sensor flatline</b>: the cradle needs about a minute to notice. Then choose <b>None (no fault)</b> and drag <b>WiFi lost after no heartbeat for</b> down to 10: faults are noticed sooner, but false alerts appear.</div>
+
+<h2>Simulate a fault</h2>
+<div class="controls"><div class="ctl"><label>Fault to simulate</label><select id="fault"></select></div></div>
+<div class="controls" id="controls"></div>
+
+<h2>Results</h2>
+<div class="tiles" id="healthTiles"></div>
+<div class="card plain" id="plainWords"></div>
+
+<h2>One example run</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="example"></canvas></div>
+  <div class="tablebox" style="max-height:330px;overflow-y:auto">
+    <h3>Alerts the cradle raised</h3>
+    <table>
+      <thead><tr><th>Second</th><th>Alert</th></tr></thead>
+      <tbody id="alertBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>Many random trials</h2>
+<div class="pair">
+  <div class="chartbox"><canvas id="suite"></canvas></div>
+  <div class="tablebox">
+    <h3>How often and how fast each fault was noticed</h3>
+    <table>
+      <thead><tr><th>Fault</th><th>Noticed</th><th>Seconds to notice (average +/- margin)</th></tr></thead>
+      <tbody id="suiteBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<h2>What the cradle checks</h2>
+<div class="tablebox">
+<table>
+  <thead><tr><th>Problem</th><th>How the cradle notices</th></tr></thead>
+  <tbody>
+    <tr><td>WiFi or power lost</td><td>No heartbeat for a set time (15 s by default)</td></tr>
+    <tr><td>Cradle restarted</td><td>Its running time goes back to zero</td></tr>
+    <tr><td>Sound sensor dead</td><td>Readings never change for a set time (60 s by default)</td></tr>
+    <tr><td>Motor not moving</td><td>Rocking is ordered but the motion sensor shows almost no movement</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Research figure made in MATLAB</h2>
+<div class="fig" data-src="figures/health.png" data-caption="The same test made by the MATLAB script fig_health.m (click to enlarge)."></div>
+
+<div class="card warn"><b>Honest limits:</b> the faults are injected into simulated signals, not real ones. The servo check needs a motion sensor (for example an MPU6050), so that signal is simulated. A real quiet room might give nearly flat sensor readings, so the sensor limit must be tuned on real data.</div>
+
+</main>
+<footer id="footer" class="footer"></footer>
+<script src="lib/chart.umd.js"></script>
+<script src="app.js"></script>
+<script src="brains.js"></script>
+<script src="kit.js"></script>
+<script src="health.js"></script>
+</body>
+</html>
