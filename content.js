@@ -107,7 +107,7 @@ var CONTENT = {
       { type: "heading", text: "Code" },
       { type: "text", html: "<b>Code repository:</b> <a href='{{REPO}}' target='_blank' rel='noopener'>{{REPO}}</a><br>The repository is private until the research paper is published, so the link shows a 404 page to anyone who has not been invited." },
       { type: "heading", text: "Graphs" },
-      { type: "text", html: "<b>MATLAB Online:</b> <a href='{{MATLAB}}' target='_blank' rel='noopener'>{{MATLAB}}</a><br>Every graph on this site was made by a script in the repository folder <b>matlab</b>. MATLAB Online needs a free https://drive.https://drive.mathworks.com/sharing/32f9b33d-6928-4236-a010-22044b13146e.com/sharing/32f9b33d-6928-4236-a010-22044b13146e account." },
+      { type: "text", html: "<b>MATLAB Online:</b> <a href='{{MATLAB}}' target='_blank' rel='noopener'>{{MATLAB}}</a><br>Every graph on this site was made by a script in the repository folder <b>matlab</b>. MATLAB Online needs a free MathWorks account." },
       { type: "heading", text: "Data sources" },
       { type: "text", html: "1. <b>Infant Cry Audio Corpus</b> (Kaggle, uploaded by warcoder): kaggle.com/datasets/warcoder/infant-cry-audio-corpus. Licence: see the Kaggle page.<br>2. <b>ESC-50: Dataset for Environmental Sound Classification</b>: github.com/karolpiczak/ESC-50. K. J. Piczak, Proceedings of the 23rd ACM International Conference on Multimedia, Brisbane, 2015, DOI 10.1145/2733373.2806390. Free for non-commercial use." },
       { type: "heading", text: "How to repeat this work" },
