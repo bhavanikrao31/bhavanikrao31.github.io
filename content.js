@@ -90,6 +90,9 @@ var CONTENT = {
       { type: "figure", src: "results.png", caption: "Averages over many random rooms." },
       { type: "table", key: "results", title: "Averages by motor-noise level" },
       { type: "table", key: "sweep", title: "Missed cries (%) by how loud a cry reads on the sensor" },
+      { type: "heading", text: "The cry detector (machine learning)" },
+      { type: "figure", src: "ml_detector.png", caption: "Left: what the detector decided on clips it never saw. Right: how well it works." },
+      { type: "text", html: "<b>Machine-learning cry detector.</b> A Random Forest was trained to tell a baby cry from other sounds, using 457 Donate-a-Cry clips and 1960 everyday sounds from ESC-50 (the ESC-50 baby-cry clips were left out). It was tested on clips it had never seen, keeping clips from the same source together. It caught 82.9% of cries, 80.5% of its alerts were real cries, and it raised false alarms on 4.7% of other sounds. Always saying not a cry would already score 81.1% accuracy, so read accuracy together with the other bars. <b>Limits:</b> the cry and non-cry clips come from different collections, so part of the score may reflect recording differences, and it has not been tested on the real cradle. This is a first result." },
       { type: "text", style: "warn", html: "All results come from simulated rooms built from recorded sounds. They show how the methods behave under stated assumptions, not clinical results with babies." }
     ]
   },
